@@ -21,13 +21,13 @@ const reset = () => {
 // 方法 - login
 const loginAdmin = async () => {
   try {
-    isAuth.value = true;
     const res = await axios.post(`${VITE_URL}/admin/signin`, user.value);
     // 使用『解構』取出 token、expired
     const { token, expired } = res.data;
     // 將 token、expired 存入 cookie 中
     document.cookie = `zackhsun=${token}; expires=${new Date(expired)}`;
-    reset();
+    isAuth.value = true;
+    reset();    
     console.log('登入OK', res);
   } catch (err) {
     console.log('失敗', err.response.data.message);
@@ -48,7 +48,7 @@ const checkAdmin = async () => {
     const token = document.cookie.replace(
       /(?:(?:^|.*;\s*)zackhsun\s*\=\s*([^;]*).*$)|^.*$/,
       '$1'
-    );
+    );   
     // 將 token 存入 axios 的 default 中
     axios.defaults.headers.common['Authorization'] = token;
 
@@ -81,9 +81,12 @@ const delAllItems = () => {
 const logout = async () => {
   try {
     // 將 token 刪除
-    isAuth.value = false
     document.cookie = `zackhsun=; expires=${new Date(0).toGMTString()}`;
     const res = await axios.post(`${VITE_URL}/logout`);
+    delete axios.defaults.headers.common['Authorization'];
+    isAuth.value = false
+    remoteProducts.value = null;
+    temp.value = {};
     console.log('登出OK', res);    
   } catch (err) {
     console.log('失敗', err.response.data.message);
