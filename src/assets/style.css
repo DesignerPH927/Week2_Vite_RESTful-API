@@ -1,0 +1,20 @@
+.wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+
+img {
+  object-fit:contain;
+  max-width: 100%;
+}
+
+.primary-image {
+  height: 200px;
+}
+
+.images {
+  height: 150px !important;
+}
